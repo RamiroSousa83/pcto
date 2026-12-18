@@ -167,14 +167,14 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 
-/* ---------- Contagem até a data prevista do edital (04/12/2026) ---------- */
+/* ---------- Contagem até a prova objetiva (25/04/2027, edital de 17/12/2026) ---------- */
 (function () {
-  const alvo = new Date("2026-12-04T00:00:00-03:00");
+  const alvo = new Date("2027-04-25T00:00:00-03:00");
   const atualizar = () => {
     const ms = alvo - new Date();
     const dias = Math.max(0, Math.ceil(ms / 86400000));
     document.querySelectorAll("[data-dias-edital]").forEach((el) => {
-      el.textContent = dias === 0 ? "a qualquer momento" : dias === 1 ? "1 dia" : `${dias} dias`;
+      el.textContent = dias === 0 ? "hoje" : dias === 1 ? "1 dia" : `${dias} dias`;
     });
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", atualizar);
